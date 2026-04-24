@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="misc/icon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>Genesis | Verification</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-image: url("misc/background.webp");
+        background-size: cover;
+        background-position: center;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        overflow: hidden;
+        position: relative;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+
+      body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        backdrop-filter: blur(12px);
+        background: rgba(0, 0, 0, 0.35);
+        z-index: 0;
+      }
+
+      .lay {
+        position: absolute;
+        top: 30%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 260px;
+        z-index: 3;
+        opacity: 0.95;
+        pointer-events: none;
+        filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+      }
+
+      .box {
+        position: relative;
+        z-index: 2;
+        width: 90%;
+        max-width: 420px;
+        padding: 30px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #121212, #191919);
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(10px);
+      }
+
+      h1 {
+        margin-bottom: 22px;
+        font-family: 'Orbitron', sans-serif;
+        letter-spacing: 6px;
+        font-size: 40px;
+        font-weight: 900;
+        background: linear-gradient(90deg, #ff9eb5, #ffd1dc, #ffb7c5);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        position: relative;
+        text-shadow:
+          0 0 10px rgba(255, 182, 193, 0.25),
+          0 0 22px rgba(255, 182, 193, 0.18);
+      }
+
+      h1::after {
+        content: "GENESIS";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        text-align: center;
+        font-family: 'Orbitron', sans-serif;
+        color: rgba(255, 182, 193, 0.06);
+        filter: blur(10px);
+        z-index: -1;
+        animation: glowPulse 3s ease-in-out infinite;
+      }
+
+      @keyframes glowPulse {
+
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.35;
+        }
+
+        50% {
+          transform: scale(1.05);
+          opacity: 0.6;
+        }
+      }
+
+      #code {
+        background: rgba(0, 0, 0, 0.4);
+        padding: 18px;
+        border-radius: 12px;
+        word-break: break-all;
+        margin-bottom: 20px;
+        font-size: 16px;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-family: monospace;
+        letter-spacing: 1px;
+      }
+
+      .btns {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+      }
+
+      button {
+        flex: 1;
+        padding: 10px 14px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.25s;
+        color: white;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.1);
+      }
+
+      button:active {
+        transform: scale(0.97);
+      }
+
+      .copy-btn {
+        background: linear-gradient(135deg, #00c853, #00e676);
+      }
+
+      .new-btn {
+        background: linear-gradient(135deg, #2979ff, #448aff);
+      }
+
+      .popup {
+        position: fixed;
+        bottom: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.85);
+        padding: 12px 18px;
+        border-radius: 12px;
+        opacity: 0;
+        transition: 0.3s;
+        z-index: 10;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .popup.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-5px);
+      }
+
+      @media (max-width: 500px) {
+        h1 {
+          font-size: 26px;
+          letter-spacing: 3px;
+        }
+
+        #code {
+          font-size: 14px;
+          padding: 12px;
+        }
+
+        button {
+          padding: 8px;
+          font-size: 13px;
+        }
+
+        .box {
+          padding: 20px;
+        }
+
+        .lay {
+          width: 180px;
+          top: 25%;
+        }
+      }
+
+      .discord {
+        margin-top: 15px;
+      }
+
+      .discord a {
+        display: block;
+        text-decoration: none;
+        background: linear-gradient(135deg, #5865F2, #7289DA);
+        padding: 10px;
+        border-radius: 10px;
+        font-weight: bold;
+        color: white;
+        transition: 0.25s;
+      }
+
+      .discord a:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <img src="misc/lay.png" class="lay">
+    <div class="box">
+      <h1>[🌸] Genesis¹⁸</h1>
+      <div id="code">Loading...</div>
+      <div class="btns">
+        <button class="copy-btn" onclick="copyCode()">Copy</button>
+        <button class="new-btn" onclick="loadRandomCode()">New Code</button>
+      </div>
+      <div class="discord">
+        <a href="https://discord.gg/TWOJ_LINK" target="_blank"> Join Discord </a>
+      </div>
+    </div>
+    <div id="popup" class="popup">Code copied to clipboard</div>
+    <script>
+      let codes = [];
+      let currentCode = "";
+      fetch("https://raw.githubusercontent.com/genesis-code-generator/codes/refs/heads/main/codes.txt").then(res => res.text()).then(data => {
+        codes = data.split("\n").map(c => c.trim()).filter(c => c !== "");
+        loadRandomCode();
+      }).catch(err => {
+        document.getElementById("code").innerText = "Failed to load codes";
+        console.error(err);
+      });
+
+      function loadRandomCode() {
+        if (codes.length === 0) return;
+        currentCode = codes[Math.floor(Math.random() * codes.length)];
+        document.getElementById("code").innerText = currentCode;
+      }
+
+      function copyCode() {
+        if (!currentCode) return;
+        navigator.clipboard.writeText(currentCode).then(showPopup).catch(() => {
+          let textarea = document.createElement("textarea");
+          textarea.value = currentCode;
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand("copy");
+          document.body.removeChild(textarea);
+          showPopup();
+        });
+      }
+
+      function showPopup() {
+        let popup = document.getElementById("popup");
+        popup.classList.add("show");
+        setTimeout(() => {
+          popup.classList.remove("show");
+        }, 1500);
+      }
+    </script>
+  </body>
+</html>
